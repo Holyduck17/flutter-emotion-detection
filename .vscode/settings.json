@@ -1,0 +1,15 @@
+{
+  // Reduce PowerShell terminal auto popping
+  "powershell.integratedConsole.showOnStartup": false,
+  "powershell.integratedConsole.focusConsoleOnExecute": false,
+  "powershell.integratedConsole.suppressStartupBanner": true,
+  // Prevent automatic restore of terminals
+  "terminal.integrated.enablePersistentSessions": false,
+  // Avoid panel stealing focus when task/extension writes output
+  "workbench.panel.defaultLocation": "bottom",
+  "workbench.panel.opensMaximized": "never",
+  // Flutter/Dart: don't auto-open DevTools unless requested
+  "dart.openDevTools": "never",
+  // Optional: suppress task auto reveal
+  "task.reveal": "never"
+}

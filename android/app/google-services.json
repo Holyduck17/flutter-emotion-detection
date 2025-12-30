@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "122806460100",
+    "project_id": "tool-for-emotion-detection",
+    "storage_bucket": "tool-for-emotion-detection.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:122806460100:android:e7661c84924869ed73b391",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-U_RnM7gHpMEVagsvjNOWs2c8nZ1LP-w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

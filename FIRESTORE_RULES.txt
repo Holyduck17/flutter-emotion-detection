@@ -1,0 +1,80 @@
+FIRESTORE SECURITY RULES - COPY THESE TO FIREBASE CONSOLE
+================================================================
+
+IMPORTANT: These rules INCLUDE authentication security.
+Replace your old rules COMPLETELY with these - they already have:
+- Login authentication requirements
+- User can only access their own data
+- Psychiatrists can access patient data
+
+Go to Firebase Console → Firestore Database → Rules tab
+Replace ALL existing rules with these:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users collection
+    match /users/{userId} {
+      // Users can read/write their own data
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Psychiatrists can read all users (for My Patients page)
+      allow read: if request.auth != null && 
+                     get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'psychiatry';
+      
+      // Emotion records SUBCOLLECTION under users/{userId}
+      match /emotion_records/{recordId} {
+        // Users can create/read/update/delete their own emotion records
+        allow create, read, update, delete: if request.auth != null && request.auth.uid == userId;
+        
+        // Psychiatrists can read all emotion records from all users
+        allow read: if request.auth != null
+                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'psychiatry';
+      }
+    }
+  }
+}
+
+================================================================
+STEP 1: UPDATE SECURITY RULES
+1. Go to https://console.firebase.google.com
+2. Select your project
+3. Click "Firestore Database" in the left menu
+4. Click the "Rules" tab
+5. Copy the rules above (starting from "rules_version = '2';")
+6. Paste and replace the existing rules
+7. Click "Publish" button
+
+STEP 2: CREATE INDEXES (REQUIRED!)
+When you see "requires an index" errors in the app:
+1. Click the error link in your app OR
+2. Go to Firebase Console → Firestore Database → "Indexes" tab
+3. Click "Create Index" and add these indexes:
+
+Index 1: emotion_records
+- Collection ID: emotion_records
+- Fields to index:
+  * userId (Ascending)
+  * timestamp (Descending)
+- Query scope: Collection
+- Click "Create Index" and wait 2-5 minutes
+
+Index 2: emotion_records (for all records query)
+- Collection ID: emotion_records  
+- Fields to index:
+  * timestamp (Descending)
+- Query scope: Collection
+- Click "Create Index" and wait 2-5 minutes
+
+OR just click the link in the error message - it will auto-create the index!
+
+STEP 3: Restart your Flutter app after indexes are ready
+================================================================
+
+What these rules do:
+- Patients can read/write only their own data
+- Psychiatrists can read ALL patient profiles
+- Psychiatrists can read ALL emotion records
+- Everyone can only write to their own records
+================================================================

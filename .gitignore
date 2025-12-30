@@ -1,0 +1,88 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.flutter-plugins
+.pub-cache/
+.pub/
+build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Python virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Model files (large files)
+*.pt
+*.h5
+*.tflite
+*.npy
+*.onnx
+*.pb
+*.pth
+*.weights
+*.pkl
+
+# Training data and outputs
+runs/
+runs_emotion_7class/
+datasets/
+roboflow_*/
+model_training/venv/
+model_training/__pycache__/
+model_training/emotion_dataset/
+model_training/emotion_dataset_synthetic/
+
+# Backup files
+BACKUP_*/
+
+# Large output files
+*.apk
+*.aab
+build_log.txt
+build_output.txt
+run_output.txt

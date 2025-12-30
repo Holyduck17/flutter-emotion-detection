@@ -1,0 +1,13 @@
+names:
+- angry
+- disgust
+- fear
+- happy
+- sad
+- surprise
+- neutral
+nc: 7
+path: C:\Users\yongl\Desktop\flutter_application_1\emotionaldetection\flutter_application_1\model_training\emotion_dataset_synthetic
+test: test
+train: train
+val: val
